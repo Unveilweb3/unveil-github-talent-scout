@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Unveil Talent Scout</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f9f8f6; --white: #fff; --border: #e4e2dd; --border-focus: #a8a39a;
+  --text: #1a1917; --text-2: #4a4845; --text-3: #9b9792;
+  --green: #2a7a4b; --green-bg: #f0f7f3; --green-border: #c8e6d4;
+  --blue: #1d4ed8; --blue-bg: #eff6ff; --blue-border: #bfdbfe;
+  --amber: #92400e; --amber-bg: #fffbeb; --amber-border: #fde68a;
+  --red: #991b1b; --red-bg: #fef2f2; --red-border: #fecaca;
+  --purple: #6d28d9; --purple-bg: #f5f3ff; --purple-border: #ddd6fe;
+  --r: 10px; --r-sm: 6px; --r-lg: 14px;
+  --sh-sm: 0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --sh: 0 4px 16px rgba(0,0,0,0.08),0 1px 3px rgba(0,0,0,0.04);
+  --sh-lg: 0 8px 32px rgba(0,0,0,0.1),0 2px 8px rgba(0,0,0,0.06);
+  --t: 0.15s ease;
+}
+body { background:var(--bg); color:var(--text); font-family:'Instrument Sans',sans-serif; font-size:14px; line-height:1.5; min-height:100vh; }
+.page { max-width:980px; margin:0 auto; padding:0 24px 100px; }
+
+/* NAV */
+nav { display:flex; align-items:center; justify-content:space-between; padding:32px 0 28px; border-bottom:1px solid var(--border); margin-bottom:28px; }
+.logo { font-family:'Instrument Serif',serif; font-size:21px; }
+.logo em { font-style:italic; color:var(--text-3); }
+.logo-sub { font-size:12px; color:var(--text-3); margin-top:1px; }
+.nav-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.status-pill { display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-3); background:var(--white); border:1px solid var(--border); border-radius:20px; padding:6px 14px; box-shadow:var(--sh-sm); }
+.sdot { width:7px; height:7px; border-radius:50%; background:#d1cec9; flex-shrink:0; transition:background var(--t); }
+.sdot.live { background:#22c55e; box-shadow:0 0 0 2px rgba(34,197,94,0.2); }
+.tab-btns { display:flex; gap:2px; background:var(--white); border:1px solid var(--border); border-radius:var(--r-sm); padding:3px; box-shadow:var(--sh-sm); }
+.tab-btn { padding:6px 14px; border:none; border-radius:4px; background:transparent; font-family:'Instrument Sans',sans-serif; font-size:13px; color:var(--text-2); cursor:pointer; transition:all var(--t); }
+.tab-btn.active { background:var(--text); color:var(--white); }
+
+/* CARDS */
+.card { background:var(--white); border:1px solid var(--border); border-radius:var(--r); box-shadow:var(--sh-sm); margin-bottom:16px; }
+.card-body { padding:22px 24px; }
+.section-label { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--text-3); margin-bottom:14px; }
+
+/* INPUTS */
+input[type=text],input[type=number],input[type=password],select,textarea {
+  width:100%; background:var(--white); border:1px solid var(--border); border-radius:var(--r-sm);
+  color:var(--text); font-family:'Instrument Sans',sans-serif; font-size:13.5px;
+  padding:9px 12px; outline:none; transition:border-color var(--t),box-shadow var(--t); appearance:none;
+}
+input:focus,select:focus,textarea:focus { border-color:var(--border-focus); box-shadow:0 0 0 3px rgba(26,25,23,0.06); }
+input::placeholder,textarea::placeholder { color:var(--text-3); }
+select {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239b9792' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 11px center; padding-right:30px; cursor:pointer;
+}
+.field { display:flex; flex-direction:column; gap:5px; }
+.field label { font-size:13px; font-weight:500; color:var(--text-2); }
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:16px; }
+hr { border:none; border-top:1px solid var(--border); margin:18px 0; }
+
+/* ── CHAT SEARCH ── */
+.chat-card {
+  background:var(--white); border:1px solid var(--border); border-radius:var(--r-lg);
+  box-shadow:var(--sh-lg); margin-bottom:20px; overflow:hidden;
+}
+
+.chat-header {
+  padding:20px 24px 0;
+  display:flex; align-items:flex-start; justify-content:space-between;
+}
+
+.chat-title { font-family:'Instrument Serif',serif; font-size:18px; }
+.chat-title em { font-style:italic; color:var(--text-3); }
+.chat-subtitle { font-size:13px; color:var(--text-3); margin-top:3px; }
+
+.ai-badge {
+  display:flex; align-items:center; gap:6px;
+  background:var(--purple-bg); border:1px solid var(--purple-border);
+  border-radius:20px; padding:5px 12px; font-size:12px; color:var(--purple); font-weight:500;
+}
+
+.chat-examples {
+  padding:16px 24px;
+  display:flex; gap:8px; flex-wrap:wrap;
+}
+
+.example-chip {
+  font-size:12.5px; color:var(--text-2); background:var(--bg);
+  border:1px solid var(--border); border-radius:20px; padding:6px 14px;
+  cursor:pointer; transition:all var(--t); font-family:'Instrument Sans',sans-serif;
+}
+.example-chip:hover { border-color:var(--border-focus); background:var(--white); color:var(--text); }
+
+.chat-input-area {
+  padding:0 16px 16px;
+  display:flex; gap:10px; align-items:flex-end;
+}
+
+.chat-textarea-wrap { flex:1; position:relative; }
+
+#chatInput {
+  width:100%; min-height:56px; max-height:160px; resize:none;
+  border-radius:var(--r); padding:14px 16px;
+  font-size:14px; line-height:1.5;
+  border:1.5px solid var(--border);
+  transition:border-color var(--t),box-shadow var(--t);
+}
+#chatInput:focus { border-color:var(--purple-border); box-shadow:0 0 0 3px rgba(109,40,217,0.08); }
+
+.chat-send-btn {
+  width:48px; height:48px; border-radius:var(--r); border:none;
+  background:var(--text); color:var(--white); font-size:18px;
+  cursor:pointer; transition:opacity var(--t); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.chat-send-btn:hover { opacity:.85; }
+.chat-send-btn:disabled { opacity:.35; cursor:not-allowed; }
+
+/* INTERPRETED QUERY DISPLAY */
+.interpreted-card {
+  background:var(--purple-bg); border:1px solid var(--purple-border);
+  border-radius:var(--r); padding:16px 20px; margin-bottom:16px; display:none;
+}
+.interpreted-title { font-size:12px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--purple); margin-bottom:10px; }
+.interpreted-grid { display:flex; flex-wrap:wrap; gap:8px; }
+.interp-item { background:var(--white); border:1px solid var(--purple-border); border-radius:var(--r-sm); padding:6px 12px; font-size:12.5px; }
+.interp-label { font-weight:600; color:var(--purple); margin-right:4px; }
+.interp-val { color:var(--text-2); }
+.req-tag { background:var(--blue-bg); color:var(--blue); border:1px solid var(--blue-border); border-radius:3px; font-size:11px; padding:1px 6px; margin-left:4px; font-weight:600; }
+.nice-tag { background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-border); border-radius:3px; font-size:11px; padding:1px 6px; margin-left:4px; font-weight:600; }
+
+/* ADVANCED TOGGLE */
+.advanced-toggle {
+  display:flex; align-items:center; gap:8px; padding:0 24px 16px;
+  cursor:pointer; color:var(--text-3); font-size:13px;
+  user-select:none; transition:color var(--t);
+}
+.advanced-toggle:hover { color:var(--text-2); }
+.adv-arrow { transition:transform var(--t); font-size:10px; }
+.adv-arrow.open { transform:rotate(180deg); }
+.advanced-panel { display:none; padding:0 24px 20px; border-top:1px solid var(--border); }
+.advanced-panel.open { display:block; padding-top:20px; }
+
+/* CHIPS */
+.chips-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+.chips-lbl { font-size:13px; font-weight:500; color:var(--text-2); min-width:62px; }
+.chip { display:inline-flex; align-items:center; gap:6px; padding:5px 13px; border-radius:20px; border:1px solid var(--border); background:var(--white); font-size:13px; color:var(--text-2); cursor:pointer; user-select:none; transition:all var(--t); font-family:'Instrument Sans',sans-serif; }
+.chip:hover { border-color:var(--border-focus); background:var(--bg); }
+.chip.active { background:var(--text); border-color:var(--text); color:var(--white); }
+.chip.contact.active { background:var(--green-bg); border-color:var(--green-border); color:var(--green); }
+.chip-dot { width:6px; height:6px; border-radius:50%; border:1.5px solid currentColor; flex-shrink:0; }
+.chip.active .chip-dot, .chip.contact.active .chip-dot { background:currentColor; }
+
+/* THRESHOLD INPUTS */
+.threshold-row { display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+.threshold-row label { font-size:13px; font-weight:500; color:var(--text-2); white-space:nowrap; min-width:110px; }
+.threshold-row input { width:90px; }
+.threshold-row .hint { font-size:12px; color:var(--text-3); }
+
+/* LANG TAGS */
+.lang-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; min-height:30px; align-items:center; }
+.lang-tag { display:inline-flex; align-items:center; gap:5px; background:var(--blue-bg); color:var(--blue); border:1px solid var(--blue-border); border-radius:4px; font-size:12.5px; padding:3px 9px; }
+.lang-tag .req-label { font-size:10px; font-weight:700; background:var(--blue); color:var(--white); border-radius:3px; padding:0px 4px; margin-left:2px; }
+.lang-tag .nice-label { font-size:10px; font-weight:700; background:var(--amber-border); color:var(--amber); border-radius:3px; padding:0px 4px; margin-left:2px; }
+.lang-tag button { background:none; border:none; color:var(--blue); cursor:pointer; font-size:13px; line-height:1; padding:0 0 0 3px; opacity:.6; }
+.lang-tag button:hover { opacity:1; }
+
+/* KEYWORD TAGS */
+.kw-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; min-height:30px; align-items:center; }
+.kw-tag { display:inline-flex; align-items:center; gap:5px; background:var(--purple-bg); color:var(--purple); border:1px solid var(--purple-border); border-radius:4px; font-size:12.5px; padding:3px 9px; }
+.kw-tag .req-label { font-size:10px; font-weight:700; background:var(--purple); color:var(--white); border-radius:3px; padding:0px 4px; margin-left:2px; }
+.kw-tag button { background:none; border:none; color:var(--purple); cursor:pointer; font-size:13px; line-height:1; padding:0 0 0 3px; opacity:.6; }
+.kw-tag button:hover { opacity:1; }
+
+/* ACTIONS */
+.actions-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.btn { font-family:'Instrument Sans',sans-serif; border-radius:var(--r-sm); font-size:13.5px; cursor:pointer; transition:all var(--t); padding:10px 20px; border:none; }
+.btn-primary { background:var(--text); color:var(--white); font-weight:600; }
+.btn-primary:hover { opacity:.85; }
+.btn-primary:disabled { opacity:.35; cursor:not-allowed; }
+.btn-ghost { background:transparent; color:var(--text-2); border:1px solid var(--border); }
+.btn-ghost:hover { border-color:var(--border-focus); color:var(--text); }
+.btn-sm { padding:7px 14px; font-size:12.5px; }
+.btn-green { background:var(--green-bg); color:var(--green); border:1px solid var(--green-border); font-weight:500; }
+.btn-green:hover { background:#e0f0e8; }
+
+.limit-field { display:flex; align-items:center; gap:8px; }
+.limit-field label { font-size:13px; color:var(--text-2); white-space:nowrap; }
+.limit-field select { width:80px; }
+
+/* ERROR / LOADING */
+.error-msg { background:var(--red-bg); border:1px solid var(--red-border); border-radius:var(--r-sm); color:var(--red); padding:12px 16px; font-size:13px; margin-bottom:16px; display:none; }
+.error-msg.visible { display:block; }
+.loading-state { display:none; flex-direction:column; align-items:center; padding:60px 0; gap:14px; }
+.loading-state.visible { display:flex; }
+.spinner { width:28px; height:28px; border:2px solid var(--border); border-top-color:var(--text); border-radius:50%; animation:spin .7s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.loading-lbl { font-size:13.5px; color:var(--text-2); font-weight:500; }
+.prog-track { width:240px; height:3px; background:var(--border); border-radius:2px; overflow:hidden; display:none; }
+.prog-fill { height:100%; background:var(--text); border-radius:2px; transition:width .3s ease; width:0%; }
+.prog-lbl { font-size:12px; color:var(--text-3); display:none; }
+
+/* RESULTS */
+.results-hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
+.results-count { font-size:14px; font-weight:600; }
+.results-count span { font-weight:400; color:var(--text-3); }
+.results-sort { font-size:12px; color:var(--text-3); }
+.candidates-list { display:flex; flex-direction:column; gap:8px; }
+
+/* MATCH BREAKDOWN */
+.match-bar { height:3px; background:var(--border); border-radius:2px; margin-top:6px; overflow:hidden; position:relative; }
+.match-fill { height:100%; border-radius:2px; background:linear-gradient(90deg,#818cf8,#60a5fa); transition:width .6s ease; }
+.match-label { font-size:11px; color:var(--text-3); margin-top:3px; }
+
+/* CANDIDATE CARD */
+.ccard { background:var(--white); border:1px solid var(--border); border-radius:var(--r); padding:18px 20px; display:grid; grid-template-columns:44px 1fr 108px; gap:16px; align-items:start; transition:border-color var(--t),box-shadow var(--t); box-shadow:var(--sh-sm); }
+.ccard:hover { border-color:var(--border-focus); box-shadow:var(--sh); }
+.avatar { width:40px; height:40px; border-radius:50%; object-fit:cover; border:1px solid var(--border); }
+.avatar-ph { width:40px; height:40px; border-radius:50%; background:var(--bg); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--text-3); }
+.c-main { min-width:0; }
+.c-top { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
+.c-name { font-size:15px; font-weight:600; color:var(--text); text-decoration:none; transition:color var(--t); }
+.c-name:hover { color:var(--blue); }
+.c-handle { font-size:13px; color:var(--text-3); }
+.badge { font-size:11px; font-weight:600; padding:2px 8px; border-radius:10px; border:1px solid; }
+.badge-hire { background:var(--green-bg); color:var(--green); border-color:var(--green-border); }
+.badge-interested { background:var(--blue-bg); color:var(--blue); border-color:var(--blue-border); }
+.badge-contacted { background:var(--amber-bg); color:var(--amber); border-color:var(--amber-border); }
+.badge-pass { background:var(--bg); color:var(--text-3); border-color:var(--border); }
+.badge-fresh { background:var(--green-bg); color:var(--green); border-color:var(--green-border); }
+.badge-stale { background:var(--amber-bg); color:var(--amber); border-color:var(--amber-border); }
+.c-bio { font-size:13px; color:var(--text-2); line-height:1.45; margin-bottom:9px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.c-stats { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:9px; }
+.stat { font-size:12.5px; color:var(--text-3); }
+.stat strong { color:var(--text-2); font-weight:600; }
+.stat.hl strong { color:var(--green); }
+.tags { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:9px; }
+.tag { display:inline-flex; align-items:center; gap:4px; font-size:12px; padding:3px 8px; border-radius:4px; border:1px solid; text-decoration:none; line-height:1.4; transition:opacity var(--t); }
+.tag:hover { opacity:.75; }
+.tag-lang { background:var(--blue-bg); color:var(--blue); border-color:var(--blue-border); }
+.tag-kw { background:var(--purple-bg); color:var(--purple); border-color:var(--purple-border); }
+.tag-loc { background:var(--amber-bg); color:var(--amber); border-color:var(--amber-border); }
+.tag-co { background:var(--bg); color:var(--text-2); border-color:var(--border); }
+.tag-ct { background:var(--green-bg); color:var(--green); border-color:var(--green-border); }
+.pipeline-row { display:flex; gap:5px; margin-top:6px; flex-wrap:wrap; }
+.pip-btn { font-family:'Instrument Sans',sans-serif; font-size:11.5px; padding:4px 10px; border-radius:4px; border:1px solid var(--border); background:var(--white); color:var(--text-2); cursor:pointer; transition:all var(--t); }
+.pip-btn:hover { border-color:var(--border-focus); }
+.pip-btn.active-interested { background:var(--blue-bg); color:var(--blue); border-color:var(--blue-border); }
+.pip-btn.active-contacted { background:var(--amber-bg); color:var(--amber); border-color:var(--amber-border); }
+.pip-btn.active-pass { background:var(--bg); color:var(--text-3); border-color:var(--border); }
+.ai-btn { font-family:'Instrument Sans',sans-serif; font-size:11.5px; padding:4px 10px; border-radius:4px; border:1px solid var(--purple-border); background:var(--purple-bg); color:var(--purple); cursor:pointer; transition:opacity var(--t); }
+.ai-btn:hover { opacity:.8; }
+.score-col { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.score-num { font-family:'Instrument Serif',serif; font-size:30px; line-height:1; color:var(--text); text-align:right; }
+.score-lbl { font-size:10.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--text-3); text-align:right; }
+.mini-bars { width:86px; }
+.mb-row { display:flex; align-items:center; gap:6px; margin-bottom:4px; }
+.mb-lbl { font-size:10px; color:var(--text-3); width:36px; text-align:right; flex-shrink:0; }
+.mb-track { flex:1; height:3px; background:var(--border); border-radius:2px; overflow:hidden; }
+.mb-fill { height:100%; border-radius:2px; }
+.fill-r { background:#818cf8; } .fill-f { background:#60a5fa; } .fill-n { background:#4ade80; } .fill-s { background:#fb923c; }
+
+/* MODAL */
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.3); z-index:100; display:none; align-items:center; justify-content:center; padding:24px; backdrop-filter:blur(2px); }
+.modal-overlay.visible { display:flex; }
+.modal { background:var(--white); border-radius:var(--r); box-shadow:0 20px 60px rgba(0,0,0,0.15); width:100%; max-width:560px; max-height:85vh; overflow-y:auto; }
+.modal-header { display:flex; align-items:center; justify-content:space-between; padding:20px 24px 0; }
+.modal-title { font-size:15px; font-weight:600; }
+.modal-close { background:none; border:none; font-size:20px; color:var(--text-3); cursor:pointer; line-height:1; padding:4px; }
+.modal-body { padding:20px 24px 24px; }
+.modal-lbl { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--text-3); margin-bottom:6px; margin-top:14px; }
+.modal-lbl:first-child { margin-top:0; }
+.outreach-text { width:100%; min-height:200px; resize:vertical; font-size:13.5px; line-height:1.6; }
+.modal-actions { display:flex; gap:8px; margin-top:14px; }
+
+/* EMPTY / FOOTER */
+.empty-state { text-align:center; padding:64px 0; }
+.empty-serif { font-family:'Instrument Serif',serif; font-style:italic; font-size:36px; color:var(--text-3); opacity:.25; margin-bottom:10px; }
+.empty-state p { font-size:14px; color:var(--text-3); }
+.footer-bar { display:none; align-items:center; justify-content:space-between; margin-top:20px; padding-top:18px; border-top:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+.footer-bar.visible { display:flex; }
+.pagination { display:flex; gap:4px; }
+.page-btn { background:var(--white); border:1px solid var(--border); border-radius:var(--r-sm); color:var(--text-2); font-family:'Instrument Sans',sans-serif; font-size:13px; padding:6px 11px; cursor:pointer; min-width:34px; text-align:center; transition:all var(--t); }
+.page-btn:hover { border-color:var(--border-focus); color:var(--text); }
+.page-btn.active { background:var(--text); color:var(--white); border-color:var(--text); }
+.page-btn:disabled { opacity:.3; cursor:not-allowed; }
+
+/* PIPELINE / SAVED TABS */
+.saved-list { display:flex; flex-direction:column; gap:8px; }
+.saved-item { display:flex; align-items:center; justify-content:space-between; background:var(--bg); border:1px solid var(--border); border-radius:var(--r-sm); padding:12px 16px; }
+.saved-name { font-weight:600; font-size:13.5px; }
+.saved-desc { font-size:12px; color:var(--text-3); margin-top:2px; }
+.saved-actions { display:flex; gap:6px; }
+.pip-filter-row { display:flex; gap:6px; flex-wrap:wrap; }
+.pip-filter-btn { font-family:'Instrument Sans',sans-serif; font-size:12px; padding:5px 12px; border-radius:20px; border:1px solid var(--border); background:var(--white); color:var(--text-2); cursor:pointer; transition:all var(--t); }
+.pip-filter-btn.active { background:var(--text); color:var(--white); border-color:var(--text); }
+.empty-saved { font-size:13px; color:var(--text-3); text-align:center; padding:28px; }
+
+@media(max-width:700px) { .grid-3{grid-template-columns:1fr 1fr;} .ccard{grid-template-columns:40px 1fr;} .score-col{display:none;} nav{flex-direction:column;align-items:flex-start;gap:12px;} }
+@media(max-width:440px) { .grid-3{grid-template-columns:1fr;} .grid-2{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav>
+  <div>
+    <div class="logo">Unveil <em>Talent Scout</em></div>
+    <div class="logo-sub">GitHub engineering search</div>
+  </div>
+  <div class="nav-right">
+    <div class="tab-btns">
+      <button class="tab-btn active" onclick="showTab('search')">Search</button>
+      <button class="tab-btn" onclick="showTab('pipeline')">Pipeline</button>
+      <button class="tab-btn" onclick="showTab('saved')">Saved</button>
+    </div>
+    <div class="status-pill"><div class="sdot" id="sdot"></div><span id="stxt">Add tokens</span></div>
+  </div>
+</nav>
+
+<!-- ══════════════ SEARCH TAB ══════════════ -->
+<div id="tab-search">
+
+  <!-- CREDENTIALS -->
+  <div class="card">
+    <div class="card-body">
+      <div class="section-label">Credentials</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>GitHub token — <a href="https://github.com/settings/tokens/new?scopes=read:user,read:org&description=Unveil" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:400;">Generate →</a></label>
+          <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off"/>
+        </div>
+        <div class="field">
+          <label>Anthropic API key — <span style="font-weight:400;color:var(--text-3);">for AI search & outreach</span></label>
+          <input type="password" id="aiKey" placeholder="sk-ant-xxxxxxxxxxxxxxxxxxxx" autocomplete="off"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT SEARCH -->
+  <div class="chat-card">
+    <div class="chat-header">
+      <div>
+        <div class="chat-title">Describe who you're <em>looking for</em></div>
+        <div class="chat-subtitle">Plain English — Claude will interpret and build your search</div>
+      </div>
+      <div class="ai-badge">✦ AI search</div>
+    </div>
+
+    <div class="chat-examples" id="chatExamples">
+      <button class="example-chip" onclick="useExample(this)">Solidity engineers who have contributed to DeFi projects, based in Europe</button>
+      <button class="example-chip" onclick="useExample(this)">Senior Rust or Go engineers who have built protocol or infrastructure, open to work</button>
+      <button class="example-chip" onclick="useExample(this)">TypeScript engineers with ZK or cryptography experience, active on GitHub this year</button>
+      <button class="example-chip" onclick="useExample(this)">Python ML engineers with open source contributions and 50+ followers</button>
+    </div>
+
+    <div class="chat-input-area">
+      <div class="chat-textarea-wrap">
+        <textarea id="chatInput" placeholder="e.g. Senior Solidity engineers who have worked on DeFi protocols, based in London or remote, open to hire…" rows="2"></textarea>
+      </div>
+      <button class="chat-send-btn" id="chatSendBtn" onclick="interpretAndSearch()" title="Search">→</button>
+    </div>
+
+    <!-- ADVANCED TOGGLE -->
+    <div class="advanced-toggle" onclick="toggleAdvanced()">
+      <span class="adv-arrow" id="advArrow">▼</span>
+      <span>Advanced filters</span>
+      <span style="font-size:12px;color:var(--text-3);margin-left:4px;">— override or add to AI search</span>
+    </div>
+
+    <div class="advanced-panel" id="advancedPanel">
+
+      <!-- Languages -->
+      <div class="field" style="margin-bottom:16px;">
+        <label>Languages</label>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+          <select id="langSelect" style="max-width:180px;">
+            <option value="">Add language…</option>
+            <option>Go</option><option>Rust</option><option>Solidity</option><option>Python</option>
+            <option>TypeScript</option><option>JavaScript</option><option>C++</option>
+            <option>Java</option><option>Kotlin</option><option>Swift</option><option>Ruby</option>
+            <option>Scala</option><option>Haskell</option><option>Zig</option><option>Move</option>
+          </select>
+          <select id="langType" style="width:130px;">
+            <option value="required">Required</option>
+            <option value="nice">Nice to have</option>
+          </select>
+        </div>
+        <div class="lang-tags" id="langTags"><span style="font-size:12px;color:var(--text-3);">No languages added</span></div>
+      </div>
+
+      <!-- Keywords -->
+      <div class="field" style="margin-bottom:16px;">
+        <label>Bio / repo keywords</label>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+          <input type="text" id="kwInput" placeholder="e.g. ZK, DeFi, consensus, L2…" style="max-width:240px;"/>
+          <select id="kwType" style="width:130px;">
+            <option value="required">Required</option>
+            <option value="nice">Nice to have</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="addKeyword()">Add</button>
+        </div>
+        <div class="kw-tags" id="kwTags"><span style="font-size:12px;color:var(--text-3);">No keywords added</span></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label>Location</label>
+          <input type="text" id="locationInput" placeholder="e.g. London, Europe"/>
+        </div>
+        <div class="field">
+          <label>Company / Org</label>
+          <input type="text" id="companyInput" placeholder="e.g. Coinbase"/>
+        </div>
+        <div class="field">
+          <label>OSS project</label>
+          <input type="text" id="ossInput" placeholder="e.g. ethereum/go-ethereum"/>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Exclude companies</label>
+          <input type="text" id="excludeCompany" placeholder="e.g. Google, Meta"/>
+        </div>
+        <div class="field">
+          <label>Exclude bio keywords</label>
+          <input type="text" id="excludeKw" placeholder="e.g. recruiter, hiring"/>
+        </div>
+      </div>
+
+      <hr style="margin:16px 0;"/>
+
+      <div class="threshold-row">
+        <label>Min. followers</label>
+        <input type="number" id="minFollowers" placeholder="e.g. 10" min="0"/>
+        <span class="hint">Leave blank for any</span>
+      </div>
+      <div class="threshold-row">
+        <label>Min. total stars</label>
+        <input type="number" id="minStars" placeholder="e.g. 50" min="0"/>
+        <span class="hint">Across all repos</span>
+      </div>
+      <div class="threshold-row">
+        <label>Repo count</label>
+        <input type="number" id="repoMin" placeholder="Min" min="0" style="width:80px;"/>
+        <span style="color:var(--text-3);">–</span>
+        <input type="number" id="repoMax" placeholder="Max" min="0" style="width:80px;"/>
+      </div>
+
+      <hr style="margin:16px 0;"/>
+
+      <div class="chips-row">
+        <span class="chips-lbl">Activity</span>
+        <button class="chip" data-f="active6m"><span class="chip-dot"></span> Last 6 months</button>
+        <button class="chip" data-f="active1y"><span class="chip-dot"></span> Last year</button>
+        <button class="chip active" data-f="followers"><span class="chip-dot"></span> Has followers</button>
+      </div>
+      <div class="chips-row">
+        <span class="chips-lbl">Profile</span>
+        <button class="chip" data-f="hireable"><span class="chip-dot"></span> Open to hire</button>
+        <button class="chip" data-f="bio"><span class="chip-dot"></span> Has bio</button>
+        <button class="chip" data-f="senior"><span class="chip-dot"></span> Senior signals</button>
+      </div>
+      <div class="chips-row" style="margin-bottom:0;">
+        <span class="chips-lbl">Contact</span>
+        <button class="chip contact" data-c="email"><span class="chip-dot"></span> Email</button>
+        <button class="chip contact" data-c="twitter"><span class="chip-dot"></span> Twitter/X</button>
+        <button class="chip contact" data-c="blog"><span class="chip-dot"></span> Website</button>
+        <button class="chip contact" data-c="linkedin"><span class="chip-dot"></span> LinkedIn</button>
+      </div>
+
+    </div><!-- /advanced-panel -->
+
+    <div style="padding:0 16px 16px; display:flex; gap:10px; align-items:center; border-top:1px solid var(--border); padding-top:14px; flex-wrap:wrap;">
+      <div class="limit-field">
+        <label for="resultLimit">Results</label>
+        <select id="resultLimit">
+          <option value="20">20</option><option value="50">50</option>
+          <option value="100" selected>100</option><option value="150">150</option><option value="200">200</option>
+        </select>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="saveSearch()">Save search</button>
+      <button class="btn btn-ghost btn-sm" onclick="clearAll()">Clear</button>
+    </div>
+
+  </div><!-- /chat-card -->
+
+  <!-- INTERPRETED QUERY -->
+  <div class="interpreted-card" id="interpretedCard">
+    <div class="interpreted-title">✦ Search interpreted as</div>
+    <div class="interpreted-grid" id="interpretedGrid"></div>
+  </div>
+
+  <div class="error-msg" id="errorMsg"></div>
+
+  <div class="loading-state" id="loadingState">
+    <div class="spinner"></div>
+    <div class="loading-lbl" id="loadingTxt">Interpreting your search…</div>
+    <div class="prog-track" id="progTrack"><div class="prog-fill" id="progBar"></div></div>
+    <div class="prog-lbl" id="progLbl"></div>
+  </div>
+
+  <div id="resultsSection" style="display:none;">
+    <div class="results-hdr">
+      <div class="results-count"><span id="resultCount">0</span> engineers found</div>
+      <div class="results-sort">Ranked by skill match · quality · activity</div>
+    </div>
+    <div class="candidates-list" id="candidatesList"></div>
+    <div class="footer-bar" id="exportBar">
+      <button class="btn btn-ghost btn-sm btn-green" onclick="exportCSV()">↓ Export CSV</button>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    <div class="empty-serif">Search</div>
+    <p>Describe who you're looking for above, or use the example prompts</p>
+  </div>
+
+</div><!-- /tab-search -->
+
+<!-- ══════════════ PIPELINE TAB ══════════════ -->
+<div id="tab-pipeline" style="display:none;">
+  <div class="card">
+    <div class="card-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+        <div class="section-label" style="margin:0;">Candidate pipeline</div>
+        <div class="pip-filter-row">
+          <button class="pip-filter-btn active" onclick="filterPipeline('all',this)">All</button>
+          <button class="pip-filter-btn" onclick="filterPipeline('interested',this)">Interested</button>
+          <button class="pip-filter-btn" onclick="filterPipeline('contacted',this)">Contacted</button>
+          <button class="pip-filter-btn" onclick="filterPipeline('pass',this)">Pass</button>
+        </div>
+      </div>
+      <div id="pipelineList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SAVED TAB ══════════════ -->
+<div id="tab-saved" style="display:none;">
+  <div class="card">
+    <div class="card-body">
+      <div class="section-label">Saved searches</div>
+      <div id="savedList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- AI MODAL -->
+<div class="modal-overlay" id="aiModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">AI Outreach Draft</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+</div><!-- /page -->
+<script>
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let allResults = [];
+let currentPage = 1;
+const PER_PAGE = 10;
+let activeFilters = new Set(['followers']);
+let activeContacts = new Set();
+let requiredLangs = [];   // {lang, type: 'required'|'nice'}
+let keywords = [];         // {kw, type: 'required'|'nice'}
+let pipeline = JSON.parse(localStorage.getItem('uvl_pipeline') || '{}');
+let candidateStore = JSON.parse(localStorage.getItem('uvl_candidates') || '{}');
+let savedSearches = JSON.parse(localStorage.getItem('uvl_saved') || '[]');
+let currentSearchIntent = null; // parsed intent from AI
+let currentModalUser = null;
+let advOpen = false;
+
+// ═══════════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════════
+function showTab(t) {
+  ['search','pipeline','saved'].forEach(id => {
+    document.getElementById('tab-'+id).style.display = id===t ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', ['search','pipeline','saved'][i]===t));
+  if (t==='pipeline') renderPipeline();
+  if (t==='saved') renderSaved();
+}
+
+// ═══════════════════════════════════════════════
+// CREDENTIALS
+// ═══════════════════════════════════════════════
+document.getElementById('ghToken').addEventListener('input', updateStatus);
+document.getElementById('aiKey').addEventListener('input', updateStatus);
+function updateStatus() {
+  const gh = document.getElementById('ghToken').value;
+  const ai = document.getElementById('aiKey').value;
+  const ghOk = gh.startsWith('ghp_') && gh.length > 10;
+  const aiOk = ai.startsWith('sk-ant') && ai.length > 20;
+  document.getElementById('sdot').classList.toggle('live', ghOk);
+  if (ghOk && aiOk) document.getElementById('stxt').textContent = 'Ready';
+  else if (ghOk) document.getElementById('stxt').textContent = 'Add AI key';
+  else document.getElementById('stxt').textContent = 'Add tokens';
+}
+
+// ═══════════════════════════════════════════════
+// ADVANCED PANEL
+// ═══════════════════════════════════════════════
+function toggleAdvanced() {
+  advOpen = !advOpen;
+  document.getElementById('advancedPanel').classList.toggle('open', advOpen);
+  document.getElementById('advArrow').classList.toggle('open', advOpen);
+}
+
+// ═══════════════════════════════════════════════
+// LANGUAGE TAGS
+// ═══════════════════════════════════════════════
+document.getElementById('langSelect').addEventListener('change', function() {
+  const v = this.value;
+  if (!v || requiredLangs.find(l=>l.lang===v)) { this.value=''; return; }
+  const type = document.getElementById('langType').value;
+  requiredLangs.push({lang:v, type});
+  this.value='';
+  renderLangTags();
+});
+
+function renderLangTags() {
+  const el = document.getElementById('langTags');
+  if (!requiredLangs.length) { el.innerHTML='<span style="font-size:12px;color:var(--text-3);">No languages added</span>'; return; }
+  el.innerHTML = requiredLangs.map(l =>
+    `<span class="lang-tag">${l.lang}
+      <span class="${l.type==='required'?'req-label':'nice-label'}">${l.type==='required'?'REQ':'NICE'}</span>
+      <button onclick="removeLang('${l.lang}')">×</button>
+    </span>`
+  ).join('');
+}
+function removeLang(l) { requiredLangs = requiredLangs.filter(x=>x.lang!==l); renderLangTags(); }
+
+// ═══════════════════════════════════════════════
+// KEYWORD TAGS
+// ═══════════════════════════════════════════════
+document.getElementById('kwInput').addEventListener('keydown', e => { if(e.key==='Enter') addKeyword(); });
+function addKeyword() {
+  const v = document.getElementById('kwInput').value.trim();
+  if (!v || keywords.find(k=>k.kw.toLowerCase()===v.toLowerCase())) return;
+  const type = document.getElementById('kwType').value;
+  keywords.push({kw:v, type});
+  document.getElementById('kwInput').value = '';
+  renderKwTags();
+}
+function renderKwTags() {
+  const el = document.getElementById('kwTags');
+  if (!keywords.length) { el.innerHTML='<span style="font-size:12px;color:var(--text-3);">No keywords added</span>'; return; }
+  el.innerHTML = keywords.map(k =>
+    `<span class="kw-tag">${esc(k.kw)}
+      <span class="${k.type==='required'?'req-label':'nice-label'}" style="${k.type==='required'?'':'background:var(--amber-border);color:var(--amber);'}">${k.type==='required'?'REQ':'NICE'}</span>
+      <button onclick="removeKw('${esc(k.kw)}')">×</button>
+    </span>`
+  ).join('');
+}
+function removeKw(k) { keywords = keywords.filter(x=>x.kw!==k); renderKwTags(); }
+
+// ═══════════════════════════════════════════════
+// CHIPS
+// ═══════════════════════════════════════════════
+document.querySelectorAll('.chip[data-f]').forEach(c => c.addEventListener('click', function() {
+  const f = this.dataset.f;
+  // Activity chips are mutually exclusive
+  if (f==='active6m'||f==='active1y') {
+    ['active6m','active1y'].forEach(x => { activeFilters.delete(x); document.querySelector(`[data-f="${x}"]`)?.classList.remove('active'); });
+  }
+  if (activeFilters.has(f)) { activeFilters.delete(f); this.classList.remove('active'); }
+  else { activeFilters.add(f); this.classList.add('active'); }
+}));
+document.querySelectorAll('.chip[data-c]').forEach(c => c.addEventListener('click', function() {
+  const f = this.dataset.c;
+  if (activeContacts.has(f)) { activeContacts.delete(f); this.classList.remove('active'); }
+  else { activeContacts.add(f); this.classList.add('active'); }
+}));
+
+// ═══════════════════════════════════════════════
+// EXAMPLES
+// ═══════════════════════════════════════════════
+function useExample(btn) {
+  document.getElementById('chatInput').value = btn.textContent;
+  document.getElementById('chatInput').focus();
+}
+
+// ═══════════════════════════════════════════════
+// AI QUERY INTERPRETATION
+// ═══════════════════════════════════════════════
+async function interpretQuery(query) {
+  const apiKey = document.getElementById('aiKey').value.trim();
+  if (!apiKey) return null;
+
+  const systemPrompt = `You are a technical recruitment search engine. Convert a natural language search query into a structured GitHub search configuration.
+
+Return ONLY valid JSON with this exact structure:
+{
+  "summary": "brief plain English summary of what you're searching for",
+  "required_languages": ["list of programming languages that are must-haves"],
+  "nice_languages": ["list of programming languages that are nice-to-have"],
+  "required_keywords": ["keywords that must appear in bio or repos - max 3, be specific"],
+  "nice_keywords": ["keywords that would be nice to find - max 5"],
+  "repo_topics": ["GitHub repo topic tags to match e.g. defi, zero-knowledge, ethereum"],
+  "location": "location string or empty string",
+  "open_to_hire": true or false,
+  "seniority": "senior" or "mid" or "any",
+  "active_recency": "6m" or "1y" or "any",
+  "min_followers": number or 0,
+  "bio_search_terms": ["terms to search directly in GitHub bio field - max 2"]
+}
+
+Rules:
+- required_keywords and required_languages = dealbreakers if missing
+- nice_keywords and nice_languages = boost score but don't exclude
+- repo_topics = common GitHub topic tags (lowercase, hyphens)
+- Keep required_keywords to the most specific signals (e.g. "DeFi", "ZK", "L2", "protocol")
+- bio_search_terms = exact phrases or terms to search in:bio GitHub qualifier`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:600,
+        system: systemPrompt,
+        messages:[{role:'user', content:query}]
+      })
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const text = data.content.map(b=>b.text||'').join('').replace(/```json|```/g,'').trim();
+    return JSON.parse(text);
+  } catch(e) { console.error('Interpret error:', e); return null; }
+}
+
+function showInterpretedQuery(intent) {
+  const card = document.getElementById('interpretedCard');
+  const grid = document.getElementById('interpretedGrid');
+  card.style.display = 'block';
+  const items = [];
+  if (intent.summary) items.push(`<div class="interp-item" style="width:100%;"><span class="interp-label">Search:</span><span class="interp-val">${esc(intent.summary)}</span></div>`);
+  if (intent.required_languages?.length) items.push(`<div class="interp-item"><span class="interp-label">Languages</span><span class="req-tag">REQUIRED</span><span class="interp-val"> ${intent.required_languages.join(', ')}</span></div>`);
+  if (intent.nice_languages?.length) items.push(`<div class="interp-item"><span class="interp-label">Also</span><span class="nice-tag">NICE</span><span class="interp-val"> ${intent.nice_languages.join(', ')}</span></div>`);
+  if (intent.required_keywords?.length) items.push(`<div class="interp-item"><span class="interp-label">Keywords</span><span class="req-tag">REQUIRED</span><span class="interp-val"> ${intent.required_keywords.join(', ')}</span></div>`);
+  if (intent.nice_keywords?.length) items.push(`<div class="interp-item"><span class="interp-label">Nice to have</span><span class="nice-tag">NICE</span><span class="interp-val"> ${intent.nice_keywords.join(', ')}</span></div>`);
+  if (intent.location) items.push(`<div class="interp-item"><span class="interp-label">Location:</span><span class="interp-val">${esc(intent.location)}</span></div>`);
+  if (intent.seniority && intent.seniority!=='any') items.push(`<div class="interp-item"><span class="interp-label">Seniority:</span><span class="interp-val">${intent.seniority}</span></div>`);
+  if (intent.active_recency && intent.active_recency!=='any') items.push(`<div class="interp-item"><span class="interp-label">Active:</span><span class="interp-val">Last ${intent.active_recency}</span></div>`);
+  if (intent.repo_topics?.length) items.push(`<div class="interp-item"><span class="interp-label">Topics:</span><span class="interp-val">${intent.repo_topics.join(', ')}</span></div>`);
+  grid.innerHTML = items.join('');
+}
+
+// ═══════════════════════════════════════════════
+// MAIN SEARCH
+// ═══════════════════════════════════════════════
+async function interpretAndSearch() {
+  const chatInput = document.getElementById('chatInput').value.trim();
+  const aiKey = document.getElementById('aiKey').value.trim();
+  const ghToken = document.getElementById('ghToken').value.trim();
+
+  if (!chatInput && !requiredLangs.length && !keywords.length && !document.getElementById('locationInput').value.trim()) {
+    showError('Please describe who you\'re looking for, or fill in the advanced filters.'); return;
+  }
+
+  document.getElementById('chatSendBtn').disabled = true;
+  showLoading(true); hideError();
+  document.getElementById('resultsSection').style.display = 'none';
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('interpretedCard').style.display = 'none';
+
+  // Step 1: Interpret with AI if we have a query and API key
+  let intent = null;
+  if (chatInput && aiKey) {
+    setProgress(5, 100, 'Reading your search…');
+    intent = await interpretQuery(chatInput);
+    if (intent) {
+      currentSearchIntent = intent;
+      showInterpretedQuery(intent);
+      // Merge AI intent into manual overrides
+      mergeIntentIntoFilters(intent);
+    }
+  }
+
+  // Step 2: Build and run GitHub searches
+  await runGitHubSearch(intent, ghToken);
+
+  document.getElementById('chatSendBtn').disabled = false;
+  showLoading(false);
+}
+
+function mergeIntentIntoFilters(intent) {
+  // Only merge if user hasn't manually set these
+  if (!requiredLangs.length && intent.required_languages?.length) {
+    requiredLangs = intent.required_languages.map(l => ({lang:l, type:'required'}));
+    renderLangTags();
+  }
+  if (intent.nice_languages?.length) {
+    intent.nice_languages.forEach(l => {
+      if (!requiredLangs.find(x=>x.lang===l)) requiredLangs.push({lang:l, type:'nice'});
+    });
+    renderLangTags();
+  }
+  if (!keywords.length) {
+    if (intent.required_keywords?.length) intent.required_keywords.forEach(k => keywords.push({kw:k, type:'required'}));
+    if (intent.nice_keywords?.length) intent.nice_keywords.forEach(k => keywords.push({kw:k, type:'nice'}));
+    renderKwTags();
+  }
+  if (!document.getElementById('locationInput').value && intent.location) {
+    document.getElementById('locationInput').value = intent.location;
+  }
+  if (intent.open_to_hire) { activeFilters.add('hireable'); document.querySelector('[data-f="hireable"]')?.classList.add('active'); }
+  if (intent.active_recency==='6m') { activeFilters.add('active6m'); document.querySelector('[data-f="active6m"]')?.classList.add('active'); }
+  if (intent.active_recency==='1y') { activeFilters.add('active1y'); document.querySelector('[data-f="active1y"]')?.classList.add('active'); }
+  if (intent.min_followers > 0) document.getElementById('minFollowers').value = intent.min_followers;
+}
+
+async function runGitHubSearch(intent, token) {
+  const limit = parseInt(document.getElementById('resultLimit').value);
+  const headers = {'Accept':'application/vnd.github.v3+json'};
+  if (token) headers['Authorization'] = `token ${token}`;
+
+  const loc = document.getElementById('locationInput').value.trim();
+  const co  = document.getElementById('companyInput').value.trim();
+  const oss = document.getElementById('ossInput').value.trim();
+  const rMin = document.getElementById('repoMin').value;
+  const rMax = document.getElementById('repoMax').value;
+  const minFollowers = document.getElementById('minFollowers').value;
+
+  try {
+    let stubs = [];
+    const seen = new Set();
+
+    // Build base query parts
+    const baseParts = ['type:user'];
+    if (loc) baseParts.push(`location:"${loc}"`);
+    if (co)  baseParts.push(`org:${co.replace('@','')}`);
+    if (rMin && rMax) baseParts.push(`repos:${rMin}..${rMax}`);
+    else if (rMin) baseParts.push(`repos:>=${rMin}`);
+    else if (rMax) baseParts.push(`repos:<=${rMax}`);
+    if (parseInt(minFollowers)>0) baseParts.push(`followers:>=${minFollowers}`);
+    else if (activeFilters.has('followers')) baseParts.push('followers:>2');
+    if (activeFilters.has('hireable')) baseParts.push('is:hireable');
+
+    // Bio keyword search queries
+    const bioSearchTerms = intent?.bio_search_terms || [];
+    const reqKws = keywords.filter(k=>k.type==='required').map(k=>k.kw);
+    const allBioTerms = [...new Set([...bioSearchTerms, ...reqKws])].slice(0,2);
+
+    // Build language-specific queries
+    const allLangs = requiredLangs.length ? requiredLangs : [];
+    const queries = [];
+
+    if (oss) {
+      // OSS contributor path
+    } else if (allLangs.length) {
+      // One query per required language (we intersect for AND, union for OR)
+      const reqL = allLangs.filter(l=>l.type==='required');
+      const niceL = allLangs.filter(l=>l.type==='nice');
+
+      if (reqL.length) {
+        reqL.forEach(l => {
+          if (allBioTerms.length) {
+            allBioTerms.forEach(t => {
+              queries.push([...baseParts, `language:${l.lang}`, `"${t}" in:bio`].join(' '));
+            });
+          }
+          queries.push([...baseParts, `language:${l.lang}`].join(' '));
+        });
+      } else {
+        if (allBioTerms.length) {
+          allBioTerms.forEach(t => queries.push([...baseParts, `"${t}" in:bio`].join(' ')));
+        }
+        queries.push(baseParts.join(' '));
+      }
+      // Nice-to-have languages — additional queries
+      niceL.forEach(l => queries.push([...baseParts, `language:${l.lang}`].join(' ')));
+    } else {
+      // No languages — search by bio terms or general
+      if (allBioTerms.length) {
+        allBioTerms.forEach(t => queries.push([...baseParts, `"${t}" in:bio`].join(' ')));
+      } else {
+        queries.push(baseParts.join(' '));
+      }
+    }
+
+    const uniqueQueries = [...new Set(queries)];
+    const perQuery = Math.ceil(limit / uniqueQueries.length);
+
+    setProgress(10, 100, 'Searching GitHub…');
+
+    if (oss) {
+      // OSS contributor fetch
+      const contribs = await fetchOSS(oss, headers);
+      contribs.slice(0, limit).forEach(u => { if (!seen.has(u.login)) { seen.add(u.login); stubs.push(u); } });
+    } else {
+      for (const q of uniqueQueries) {
+        const pages = Math.ceil(perQuery / 100);
+        for (let pg=1; pg<=pages && stubs.length<limit; pg++) {
+          const url = `https://api.github.com/search/users?q=${encodeURIComponent(q)}&sort=followers&order=desc&per_page=100&page=${pg}`;
+          const r = await fetch(url, {headers});
+          if (!r.ok) {
+            const err = await r.json();
+            if (r.status===403) { showError('Rate limit hit. Add or refresh your GitHub token.'); return; }
+            if (r.status===422) continue; // skip invalid query variant
+            showError(`GitHub error: ${err.message||r.status}`); return;
+          }
+          const d = await r.json();
+          const items = d.items||[];
+          items.forEach(u => { if (!seen.has(u.login) && stubs.length<limit*2) { seen.add(u.login); stubs.push(u); } });
+          if (items.length<100) break;
+        }
+      }
+    }
+
+    stubs = stubs.slice(0, limit);
+    if (!stubs.length) { showEmpty('No engineers found. Try broadening your search.'); return; }
+
+    // Fetch full profiles
+    setProgress(25, 100, `Loading ${stubs.length} profiles…`);
+    const BATCH = 10;
+    let profiles = [];
+    for (let i=0; i<stubs.length; i+=BATCH) {
+      const res = await Promise.all(
+        stubs.slice(i,i+BATCH).map(u => fetch(`https://api.github.com/users/${u.login}`,{headers}).then(r=>r.json()).catch(()=>u))
+      );
+      profiles.push(...res);
+      setProgress(25+Math.round(((i+BATCH)/stubs.length)*25), 100, `Loading profiles… ${Math.min(i+BATCH,stubs.length)} / ${stubs.length}`);
+    }
+    profiles = profiles.filter(u=>u.login);
+
+    // Enrich with repos
+    await enrichRepos(profiles, headers, intent);
+
+    // Apply exclusions and filters
+    profiles = applyExclusions(profiles);
+    profiles = applyContactFilters(profiles);
+    profiles = applyActivityFilter(profiles);
+    profiles = applyThresholds(profiles);
+    if (activeFilters.has('senior')) profiles = profiles.filter(u => isSenior(u));
+
+    if (!profiles.length) { showEmpty('No engineers matched after filtering. Try relaxing your filters.'); return; }
+
+    // Score with intent awareness
+    allResults = profiles.map(u => ({...u, _score: scoreCandidate(u, intent)})).sort((a,b) => b._score-a._score);
+
+    // Save to candidate store for pipeline persistence
+    allResults.forEach(u => { candidateStore[u.login] = u; });
+    localStorage.setItem('uvl_candidates', JSON.stringify(candidateStore));
+
+    currentPage = 1;
+    renderResults();
+    document.getElementById('resultsSection').style.display = 'block';
+    document.getElementById('exportBar').classList.add('visible');
+    document.getElementById('sdot').classList.add('live');
+    document.getElementById('stxt').textContent = `${allResults.length} found`;
+
+  } catch(e) { showError('Network error. Check your connection or tokens.'); console.error(e); }
+}
+
+// ═══════════════════════════════════════════════
+// REPO ENRICHMENT
+// ═══════════════════════════════════════════════
+async function enrichRepos(profiles, headers, intent) {
+  const BATCH = 5;
+  const total = profiles.length;
+  const repoTopics = intent?.repo_topics || [];
+  const niceKws = keywords.filter(k=>k.type==='nice').map(k=>k.kw.toLowerCase());
+  const reqKws  = keywords.filter(k=>k.type==='required').map(k=>k.kw.toLowerCase());
+  const allKws  = [...new Set([...reqKws, ...niceKws])];
+
+  for (let i=0; i<total; i+=BATCH) {
+    await Promise.all(profiles.slice(i,i+BATCH).map(async u => {
+      try {
+        const r = await fetch(`https://api.github.com/users/${u.login}/repos?per_page=100&sort=pushed`, {headers});
+        if (!r.ok) return;
+        const repos = await r.json();
+
+        u._totalStars = repos.reduce((a,r) => a+(r.stargazers_count||0), 0);
+        u._totalForks = repos.reduce((a,r) => a+(r.forks_count||0), 0);
+        u._lastPush   = repos.length ? repos[0].pushed_at : null;
+        u._topRepos   = repos.filter(r=>!r.fork).sort((a,b)=>(b.stargazers_count||0)-(a.stargazers_count||0)).slice(0,3);
+        u._origRepos  = repos.filter(r=>!r.fork).length;
+
+        // Check repo topics match
+        const allRepoTopics = repos.flatMap(r => r.topics||[]);
+        const allRepoText   = repos.map(r => ((r.name||'')+(r.description||'')+r.topics?.join(' ')||'').toLowerCase()).join(' ');
+        const bioCombined   = ((u.bio||'')+(u.company||'')).toLowerCase();
+
+        u._matchedTopics = repoTopics.filter(t => allRepoTopics.includes(t));
+        u._matchedKws    = allKws.filter(k => allRepoText.includes(k) || bioCombined.includes(k));
+        u._requiredKwHits= reqKws.filter(k => allRepoText.includes(k) || bioCombined.includes(k));
+        u._reqLangHits   = requiredLangs.filter(l=>l.type==='required').map(l=>l.lang.toLowerCase());
+        // check via repo languages (approximation — top repos)
+        const repoLangs = repos.map(r=>(r.language||'').toLowerCase()).filter(Boolean);
+        u._niceKwHits    = niceKws.filter(k => allRepoText.includes(k) || bioCombined.includes(k));
+        u._repoLangs     = [...new Set(repoLangs)];
+
+      } catch(e) {}
+    }));
+    setProgress(50+Math.round(((i+BATCH)/total)*40), 100, `Scanning repos… ${Math.min(i+BATCH,total)} / ${total}`);
+  }
+}
+
+async function fetchOSS(repo, headers) {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${repo}/contributors?per_page=100`, {headers});
+    if (!r.ok) return [];
+    return await r.json();
+  } catch(e) { return []; }
+}
+
+// ═══════════════════════════════════════════════
+// FILTERS
+// ═══════════════════════════════════════════════
+function applyExclusions(profiles) {
+  const excCos = document.getElementById('excludeCompany').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+  const excKws  = document.getElementById('excludeKw').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+  return profiles.filter(u => {
+    const co  = (u.company||'').toLowerCase();
+    const bio = (u.bio||'').toLowerCase();
+    if (excCos.some(x=>co.includes(x))) return false;
+    if (excKws.some(x=>bio.includes(x))) return false;
+    return true;
+  });
+}
+
+function applyContactFilters(profiles) {
+  if (!activeContacts.size) return profiles;
+  return profiles.filter(u => {
+    if (activeContacts.has('email')   && !u.email) return false;
+    if (activeContacts.has('twitter') && !u.twitter_username) return false;
+    if (activeContacts.has('blog')    && !u.blog) return false;
+    if (activeContacts.has('linkedin') && !((u.bio||u.blog||'').toLowerCase().includes('linkedin'))) return false;
+    return true;
+  });
+}
+
+function applyActivityFilter(profiles) {
+  const now = Date.now();
+  if (activeFilters.has('active6m')) return profiles.filter(u => u._lastPush && (now-new Date(u._lastPush))<180*864e5);
+  if (activeFilters.has('active1y')) return profiles.filter(u => u._lastPush && (now-new Date(u._lastPush))<365*864e5);
+  return profiles;
+}
+
+function applyThresholds(profiles) {
+  const minSt = parseInt(document.getElementById('minStars').value)||0;
+  if (minSt>0) profiles = profiles.filter(u => (u._totalStars||0)>=minSt);
+  return profiles;
+}
+
+function isSenior(u) {
+  const created = u.created_at ? (Date.now()-new Date(u.created_at))/(365*864e5) : 0;
+  return created>=3 && u.followers>=20 && (u._totalStars||0)>=10;
+}
+
+// ═══════════════════════════════════════════════
+// SCORING
+// ═══════════════════════════════════════════════
+function scoreCandidate(u, intent) {
+  let s = 0;
+
+  // Keyword match — most important signal (0-30)
+  const reqKwHits = (u._requiredKwHits||[]).length;
+  const totalReqKws = keywords.filter(k=>k.type==='required').length + (intent?.required_keywords?.length||0);
+  if (totalReqKws>0) {
+    const reqScore = (reqKwHits / Math.max(totalReqKws,1)) * 30;
+    s += reqScore;
+    // If required keywords specified but 0 hits, heavy penalty
+    if (totalReqKws>0 && reqKwHits===0) s -= 20;
+  }
+
+  // Nice keyword hits (0-10)
+  s += Math.min((u._niceKwHits||[]).length * 3, 10);
+
+  // Repo topic matches (0-10)
+  s += Math.min((u._matchedTopics||[]).length * 3, 10);
+
+  // Stars — quality signal (0-20)
+  s += Math.min((u._totalStars||0) * 0.3, 20);
+
+  // Forks (0-8)
+  s += Math.min((u._totalForks||0) * 0.4, 8);
+
+  // Followers (0-12)
+  s += Math.min(u.followers * 0.4, 12);
+
+  // Profile completeness (0-10)
+  if (u.bio) s+=4; if (u.blog) s+=2; if (u.company) s+=2; if (u.location) s+=2;
+
+  // Activity recency (0-8)
+  if (u._lastPush) {
+    const days = (Date.now()-new Date(u._lastPush))/864e5;
+    if (days<30) s+=8; else if (days<90) s+=5; else if (days<180) s+=3;
+  }
+
+  // Reachability (0-6)
+  if (u.hireable) s+=3; if (u.email) s+=2; if (u.twitter_username) s+=1;
+
+  // Original repos (0-6)
+  s += Math.min((u._origRepos||0)*0.3, 6);
+
+  return Math.min(Math.max(Math.round(s), 0), 99);
+}
+
+// ═══════════════════════════════════════════════
+// RENDER RESULTS
+// ═══════════════════════════════════════════════
+function renderResults() {
+  const start = (currentPage-1)*PER_PAGE;
+  const page  = allResults.slice(start, start+PER_PAGE);
+  document.getElementById('resultCount').textContent = allResults.length;
+  const list = document.getElementById('candidatesList');
+  list.innerHTML = '';
+
+  page.forEach(user => {
+    const score = user._score;
+    const pip   = pipeline[user.login];
+    const rB = Math.min(((user._totalStars||0)/150)*100, 100);
+    const fB = Math.min((user.followers/100)*100, 100);
+    const nB = Math.min(((user._totalForks||0)/40)*100, 100);
+    const sB = Math.min((user.public_repos/60)*100, 100);
+
+    // Match quality bar
+    const reqKws  = keywords.filter(k=>k.type==='required').length + (currentSearchIntent?.required_keywords?.length||0);
+    const kwHits  = (user._requiredKwHits||[]).length;
+    const topicHits = (user._matchedTopics||[]).length;
+    const matchPct = reqKws>0 ? Math.round((kwHits/Math.max(reqKws,1))*100) : (topicHits>0?Math.min(topicHits*25,100):null);
+
+    // Recency badge
+    let recBadge = '';
+    if (user._lastPush) {
+      const days = (Date.now()-new Date(user._lastPush))/864e5;
+      if (days<30) recBadge=`<span class="badge badge-fresh">Active this month</span>`;
+      else if (days<90) recBadge=`<span class="badge badge-fresh">Active ${Math.round(days/30)}mo ago</span>`;
+      else if (days>365) recBadge=`<span class="badge badge-stale">Inactive ${Math.round(days/365)}yr+</span>`;
+    }
+
+    let pipBadge='';
+    if (pip==='interested') pipBadge=`<span class="badge badge-interested">Interested</span>`;
+    if (pip==='contacted')  pipBadge=`<span class="badge badge-contacted">Contacted</span>`;
+    if (pip==='pass')       pipBadge=`<span class="badge badge-pass">Pass</span>`;
+
+    // Matched keyword tags
+    const matchedKwTags = [...new Set([...(user._matchedKws||[]), ...(user._matchedTopics||[])])].slice(0,4)
+      .map(k=>`<span class="tag tag-kw">✓ ${esc(k)}</span>`).join('');
+
+    // Contact tags
+    let cTags='';
+    if (user.email) cTags+=`<span class="tag tag-ct">✉ ${esc(user.email)}</span>`;
+    if (user.twitter_username) cTags+=`<a href="https://twitter.com/${user.twitter_username}" target="_blank" class="tag tag-ct">𝕏 @${esc(user.twitter_username)}</a>`;
+    if (user.blog) {
+      const url=user.blog.startsWith('http')?user.blog:'https://'+user.blog;
+      const li=user.blog.toLowerCase().includes('linkedin');
+      cTags+=`<a href="${url}" target="_blank" class="tag tag-ct">${li?'🔗 LinkedIn':'↗ '+esc(user.blog.replace(/^https?:\/\//,'').split('/')[0])}</a>`;
+    }
+
+    const langs = requiredLangs.slice(0,3).map(l=>`<span class="tag tag-lang">${l.lang}</span>`).join('');
+    const locTag = user.location?`<span class="tag tag-loc">📍 ${esc(user.location)}</span>`:'';
+    const coTag  = user.company?`<span class="tag tag-co">${esc(user.company)}</span>`:'';
+
+    const topRepo = user._topRepos?.[0];
+    const topRepoHtml = topRepo
+      ? `<div style="margin-bottom:9px;"><a href="${topRepo.html_url}" target="_blank" style="font-size:12.5px;color:var(--blue);text-decoration:none;">★ ${esc(topRepo.name)}</a><span style="font-size:12px;color:var(--text-3);margin-left:6px;">${topRepo.stargazers_count} stars · ${topRepo.forks_count} forks</span>${topRepo.description?`<span style="font-size:12px;color:var(--text-3);display:block;">${esc(topRepo.description)}</span>`:''}</div>`
+      : '';
+
+    const card = document.createElement('div');
+    card.className = 'ccard';
+    card.innerHTML = `
+      ${user.avatar_url?`<img class="avatar" src="${user.avatar_url}" loading="lazy"/>`:`<div class="avatar-ph">○</div>`}
+      <div class="c-main">
+        <div class="c-top">
+          <a class="c-name" href="${user.html_url}" target="_blank">${esc(user.name||user.login)}</a>
+          <span class="c-handle">@${user.login}</span>
+          ${user.hireable?`<span class="badge badge-hire">Open to hire</span>`:''}
+          ${recBadge}${pipBadge}
+        </div>
+        ${user.bio?`<div class="c-bio">${esc(user.bio)}</div>`:''}
+        <div class="c-stats">
+          <span class="stat"><strong>${user.public_repos}</strong> repos</span>
+          <span class="stat hl"><strong>${(user._totalStars||0).toLocaleString()}</strong> stars</span>
+          <span class="stat"><strong>${(user._totalForks||0).toLocaleString()}</strong> forks</span>
+          <span class="stat"><strong>${user.followers}</strong> followers</span>
+        </div>
+        ${topRepoHtml}
+        ${matchedKwTags?`<div class="tags" style="margin-bottom:6px;">${matchedKwTags}</div>`:''}
+        ${(cTags||langs||locTag||coTag)?`<div class="tags">${cTags}${langs}${locTag}${coTag}</div>`:''}
+        ${matchPct!==null?`<div class="match-bar"><div class="match-fill" style="width:${matchPct}%"></div></div><div class="match-label">${matchPct}% keyword match</div>`:''}
+        <div class="pipeline-row">
+          <button class="pip-btn ${pip==='interested'?'active-interested':''}" onclick="setPipeline('${user.login}','interested',this)">👍 Interested</button>
+          <button class="pip-btn ${pip==='contacted'?'active-contacted':''}" onclick="setPipeline('${user.login}','contacted',this)">✉ Contacted</button>
+          <button class="pip-btn ${pip==='pass'?'active-pass':''}" onclick="setPipeline('${user.login}','pass',this)">✗ Pass</button>
+          <button class="ai-btn" onclick="openAIModal('${user.login}')">✦ Draft outreach</button>
+        </div>
+      </div>
+      <div class="score-col">
+        <div><div class="score-num">${score}</div><div class="score-lbl">Score</div></div>
+        <div class="mini-bars">
+          <div class="mb-row"><span class="mb-lbl">stars</span><div class="mb-track"><div class="mb-fill fill-s" style="width:${rB}%"></div></div></div>
+          <div class="mb-row"><span class="mb-lbl">reach</span><div class="mb-track"><div class="mb-fill fill-f" style="width:${fB}%"></div></div></div>
+          <div class="mb-row"><span class="mb-lbl">forks</span><div class="mb-track"><div class="mb-fill fill-n" style="width:${nB}%"></div></div></div>
+          <div class="mb-row"><span class="mb-lbl">repos</span><div class="mb-track"><div class="mb-fill fill-r" style="width:${sB}%"></div></div></div>
+        </div>
+      </div>`;
+    list.appendChild(card);
+  });
+  renderPagination();
+}
+
+// ═══════════════════════════════════════════════
+// PIPELINE
+// ═══════════════════════════════════════════════
+function setPipeline(login, status, btn) {
+  if (pipeline[login]===status) { delete pipeline[login]; }
+  else { pipeline[login]=status; }
+  localStorage.setItem('uvl_pipeline', JSON.stringify(pipeline));
+  const row = btn.closest('.pipeline-row');
+  row.querySelectorAll('.pip-btn').forEach(b=>b.className='pip-btn');
+  if (pipeline[login]) {
+    const map={interested:'active-interested',contacted:'active-contacted',pass:'active-pass'};
+    btn.className=`pip-btn ${map[pipeline[login]]}`;
+  }
+  const top = btn.closest('.c-main').querySelector('.c-top');
+  top.querySelectorAll('.badge-interested,.badge-contacted,.badge-pass').forEach(b=>b.remove());
+  const s=pipeline[login];
+  if (s==='interested') top.insertAdjacentHTML('beforeend',`<span class="badge badge-interested">Interested</span>`);
+  if (s==='contacted')  top.insertAdjacentHTML('beforeend',`<span class="badge badge-contacted">Contacted</span>`);
+  if (s==='pass')       top.insertAdjacentHTML('beforeend',`<span class="badge badge-pass">Pass</span>`);
+}
+
+let pipFilter='all';
+function filterPipeline(f,btn) {
+  pipFilter=f;
+  document.querySelectorAll('.pip-filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPipeline();
+}
+
+function renderPipeline() {
+  const list = document.getElementById('pipelineList');
+  // Pull from persistent store
+  const tagged = Object.entries(pipeline)
+    .filter(([,v]) => pipFilter==='all' || v===pipFilter)
+    .map(([login]) => candidateStore[login])
+    .filter(Boolean);
+
+  if (!tagged.length) {
+    list.innerHTML=`<div class="empty-saved">No candidates tagged yet${pipFilter!=='all'?' with status "'+pipFilter+'"':''}. Tag engineers from your search results.</div>`; return;
+  }
+
+  list.innerHTML = tagged.map(u => {
+    const pip=pipeline[u.login];
+    const badge=pip==='interested'?`<span class="badge badge-interested">Interested</span>`
+      :pip==='contacted'?`<span class="badge badge-contacted">Contacted</span>`
+      :`<span class="badge badge-pass">Pass</span>`;
+    const topRepo=u._topRepos?.[0];
+    return `<div class="ccard" style="margin-bottom:8px;">
+      ${u.avatar_url?`<img class="avatar" src="${u.avatar_url}" loading="lazy"/>`:`<div class="avatar-ph">○</div>`}
+      <div class="c-main">
+        <div class="c-top"><a class="c-name" href="${u.html_url}" target="_blank">${esc(u.name||u.login)}</a><span class="c-handle">@${u.login}</span>${badge}</div>
+        ${u.bio?`<div class="c-bio">${esc(u.bio)}</div>`:''}
+        <div class="c-stats">
+          <span class="stat"><strong>${u.public_repos}</strong> repos</span>
+          <span class="stat hl"><strong>${(u._totalStars||0).toLocaleString()}</strong> stars</span>
+          ${u.location?`<span class="stat">📍 ${esc(u.location)}</span>`:''}
+          ${u.email?`<span class="stat">✉ ${esc(u.email)}</span>`:''}
+        </div>
+        ${topRepo?`<div style="font-size:12.5px;"><a href="${topRepo.html_url}" target="_blank" style="color:var(--blue);text-decoration:none;">★ ${esc(topRepo.name)}</a><span style="color:var(--text-3);margin-left:6px;">${topRepo.stargazers_count} stars</span></div>`:''}
+        <div style="display:flex;gap:5px;margin-top:8px;">
+          <button class="pip-btn btn-sm" onclick="changePipStatus('${u.login}','interested')" ${pip==='interested'?'style="background:var(--blue-bg);color:var(--blue);border-color:var(--blue-border);"':''}>👍</button>
+          <button class="pip-btn btn-sm" onclick="changePipStatus('${u.login}','contacted')" ${pip==='contacted'?'style="background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border);"':''}>✉</button>
+          <button class="pip-btn btn-sm" onclick="removePip('${u.login}')" style="color:var(--red);">Remove</button>
+          <button class="ai-btn" onclick="openAIModalFromStore('${u.login}')">✦ Draft outreach</button>
+        </div>
+      </div>
+      <div class="score-col">
+        <div><div class="score-num">${u._score||'—'}</div><div class="score-lbl">Score</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function changePipStatus(login,status) { pipeline[login]=status; localStorage.setItem('uvl_pipeline',JSON.stringify(pipeline)); renderPipeline(); }
+function removePip(login) { delete pipeline[login]; localStorage.setItem('uvl_pipeline',JSON.stringify(pipeline)); renderPipeline(); }
+
+// ═══════════════════════════════════════════════
+// SAVED SEARCHES
+// ═══════════════════════════════════════════════
+function saveSearch() {
+  const query = document.getElementById('chatInput').value.trim();
+  const langs = requiredLangs.map(l=>`${l.lang}(${l.type})`).join(', ');
+  const name = prompt('Name this search:');
+  if (!name) return;
+  const search = {
+    id:Date.now(), name,
+    desc: query || [langs, document.getElementById('locationInput').value].filter(Boolean).join(' · '),
+    chatQuery: query,
+    langs:[...requiredLangs], keywords:[...keywords],
+    location:document.getElementById('locationInput').value,
+    company:document.getElementById('companyInput').value,
+    oss:document.getElementById('ossInput').value,
+    repoMin:document.getElementById('repoMin').value,
+    repoMax:document.getElementById('repoMax').value,
+    minFollowers:document.getElementById('minFollowers').value,
+    minStars:document.getElementById('minStars').value,
+    excludeCompany:document.getElementById('excludeCompany').value,
+    excludeKw:document.getElementById('excludeKw').value,
+    filters:[...activeFilters], contacts:[...activeContacts],
+    limit:document.getElementById('resultLimit').value
+  };
+  savedSearches.unshift(search);
+  localStorage.setItem('uvl_saved',JSON.stringify(savedSearches));
+  alert(`"${name}" saved!`);
+}
+
+function loadSearch(id) {
+  const s=savedSearches.find(x=>x.id===id);
+  if (!s) return;
+  document.getElementById('chatInput').value=s.chatQuery||'';
+  requiredLangs=[...s.langs]; renderLangTags();
+  keywords=[...s.keywords]; renderKwTags();
+  document.getElementById('locationInput').value=s.location||'';
+  document.getElementById('companyInput').value=s.company||'';
+  document.getElementById('ossInput').value=s.oss||'';
+  document.getElementById('repoMin').value=s.repoMin||'';
+  document.getElementById('repoMax').value=s.repoMax||'';
+  document.getElementById('minFollowers').value=s.minFollowers||'';
+  document.getElementById('minStars').value=s.minStars||'';
+  document.getElementById('excludeCompany').value=s.excludeCompany||'';
+  document.getElementById('excludeKw').value=s.excludeKw||'';
+  document.getElementById('resultLimit').value=s.limit||'100';
+  activeFilters=new Set(s.filters||['followers']);
+  activeContacts=new Set(s.contacts||[]);
+  document.querySelectorAll('.chip[data-f]').forEach(c=>c.classList.toggle('active',activeFilters.has(c.dataset.f)));
+  document.querySelectorAll('.chip[data-c]').forEach(c=>c.classList.toggle('active',activeContacts.has(c.dataset.c)));
+  showTab('search');
+  interpretAndSearch();
+}
+
+function deleteSearch(id) { savedSearches=savedSearches.filter(x=>x.id!==id); localStorage.setItem('uvl_saved',JSON.stringify(savedSearches)); renderSaved(); }
+
+function renderSaved() {
+  const list=document.getElementById('savedList');
+  if (!savedSearches.length) { list.innerHTML=`<div class="empty-saved">No saved searches. Configure a search and click "Save search".</div>`; return; }
+  list.innerHTML=`<div class="saved-list">${savedSearches.map(s=>`
+    <div class="saved-item">
+      <div><div class="saved-name">${esc(s.name)}</div><div class="saved-desc">${esc(s.desc||'')} · Up to ${s.limit} results</div></div>
+      <div class="saved-actions">
+        <button class="btn btn-ghost btn-sm" onclick="loadSearch(${s.id})">Run again</button>
+        <button class="btn btn-ghost btn-sm" onclick="deleteSearch(${s.id})" style="color:var(--red);">Delete</button>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+// ═══════════════════════════════════════════════
+// AI OUTREACH MODAL
+// ═══════════════════════════════════════════════
+function openAIModal(login) {
+  const user=allResults.find(u=>u.login===login);
+  if (user) { currentModalUser=user; _openModal(user); }
+}
+function openAIModalFromStore(login) {
+  const user=candidateStore[login];
+  if (user) { currentModalUser=user; _openModal(user); }
+}
+
+function _openModal(user) {
+  document.getElementById('aiModal').classList.add('visible');
+  document.getElementById('modalBody').innerHTML=`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;color:var(--text-3);font-size:13px;"><div class="spinner"></div> Drafting message for ${esc(user.name||user.login)}…</div>`;
+  generateOutreach(user);
+}
+
+function closeModal() { document.getElementById('aiModal').classList.remove('visible'); currentModalUser=null; }
+document.getElementById('aiModal').addEventListener('click',e=>{ if(e.target===document.getElementById('aiModal')) closeModal(); });
+
+async function generateOutreach(user) {
+  const apiKey=document.getElementById('aiKey').value.trim();
+  if (!apiKey) { document.getElementById('modalBody').innerHTML=`<div style="color:var(--red);font-size:13px;">No Anthropic API key. Add it in Credentials.</div>`; return; }
+
+  const topRepos=(user._topRepos||[]).map(r=>`• ${r.name} (${r.stargazers_count} stars)${r.description?': '+r.description:''}`).join('\n');
+  const matchedKws=(user._matchedKws||[]).join(', ');
+  const searchContext=document.getElementById('chatInput').value.trim();
+
+  const prompt=`You are a specialist Web3 and tech recruiter writing a personalised cold outreach message.
+
+Role you're hiring for context: ${searchContext||'senior engineering role'}
+
+Candidate:
+- Name: ${user.name||user.login}
+- GitHub: ${user.html_url}
+- Bio: ${user.bio||'—'}
+- Location: ${user.location||'—'}
+- Company: ${user.company||'—'}
+- Stars across repos: ${user._totalStars||0}
+- Last active: ${user._lastPush?new Date(user._lastPush).toLocaleDateString():'unknown'}
+- Matched skills found: ${matchedKws||'—'}
+
+Top repos:
+${topRepos||'—'}
+
+Write a short, genuine cold outreach message (suitable for LinkedIn DM or email body). Rules:
+- Under 100 words
+- Reference ONE specific thing from their actual GitHub work
+- Sound human, not like a template
+- End with a simple low-pressure question
+- Don't mention the score or that you searched GitHub
+- No subject line, just the message body`;
+
+  try {
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:300,messages:[{role:'user',content:prompt}]})
+    });
+    if (!res.ok) { const e=await res.json(); document.getElementById('modalBody').innerHTML=`<div style="color:var(--red);font-size:13px;">API error: ${e.error?.message||res.status}</div>`; return; }
+    const data=await res.json();
+    const text=data.content.map(b=>b.text||'').join('');
+    document.getElementById('modalBody').innerHTML=`
+      <div class="modal-lbl">Candidate</div>
+      <div style="font-size:13.5px;font-weight:600;">${esc(user.name||user.login)} · <a href="${user.html_url}" target="_blank" style="color:var(--blue);text-decoration:none;">@${user.login}</a></div>
+      ${matchedKws?`<div class="modal-lbl" style="margin-top:12px;">Matched signals</div><div style="font-size:12.5px;color:var(--purple);">${esc(matchedKws)}</div>`:''}
+      <div class="modal-lbl">Draft message</div>
+      <textarea class="outreach-text" id="outreachText">${esc(text.trim())}</textarea>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-sm" onclick="copyOutreach()">Copy message</button>
+        <button class="btn btn-ghost btn-sm" onclick="generateOutreach(currentModalUser)">Regenerate</button>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal()">Close</button>
+      </div>`;
+  } catch(e) { document.getElementById('modalBody').innerHTML=`<div style="color:var(--red);font-size:13px;">Network error.</div>`; console.error(e); }
+}
+
+function copyOutreach() {
+  const el=document.getElementById('outreachText');
+  // Decode HTML entities before copying
+  const tmp=document.createElement('textarea');
+  tmp.innerHTML=el.value;
+  navigator.clipboard.writeText(tmp.value||el.value).then(()=>{
+    const btn=event.target; btn.textContent='Copied!'; setTimeout(()=>btn.textContent='Copy message',2000);
+  });
+}
+
+// ═══════════════════════════════════════════════
+// PAGINATION
+// ═══════════════════════════════════════════════
+function renderPagination() {
+  const total=Math.ceil(allResults.length/PER_PAGE);
+  const pag=document.getElementById('pagination');
+  pag.innerHTML='';
+  if (total<=1) return;
+  const prev=document.createElement('button');
+  prev.className='page-btn'; prev.textContent='←'; prev.disabled=currentPage===1;
+  prev.onclick=()=>{ currentPage--; renderResults(); scrollTo(0,360); };
+  pag.appendChild(prev);
+  const range=[];
+  for (let i=1;i<=total;i++) {
+    if (i===1||i===total||Math.abs(i-currentPage)<=2) range.push(i);
+    else if (range[range.length-1]!=='…') range.push('…');
+  }
+  range.forEach(i=>{
+    const b=document.createElement('button');
+    b.className=`page-btn${i===currentPage?' active':''}`;
+    b.textContent=i;
+    if (i==='…'){b.disabled=true;b.style.border='none';}
+    else b.onclick=()=>{ currentPage=i; renderResults(); scrollTo(0,360); };
+    pag.appendChild(b);
+  });
+  const next=document.createElement('button');
+  next.className='page-btn'; next.textContent='→'; next.disabled=currentPage===total;
+  next.onclick=()=>{ currentPage++; renderResults(); scrollTo(0,360); };
+  pag.appendChild(next);
+}
+
+// ═══════════════════════════════════════════════
+// EXPORT
+// ═══════════════════════════════════════════════
+function exportCSV() {
+  const rows=[['Rank','Name','Username','Score','Repos','Stars','Forks','Followers','Location','Company','Bio','Email','Twitter','Website','GitHub','Last Active','Matched Keywords','Pipeline']];
+  allResults.forEach((u,i)=>rows.push([
+    i+1,u.name||'',u.login,u._score,u.public_repos,u._totalStars||0,u._totalForks||0,u.followers,
+    u.location||'',u.company||'',(u.bio||'').replace(/,/g,';'),
+    u.email||'',u.twitter_username?`@${u.twitter_username}`:'',u.blog||'',u.html_url,
+    u._lastPush?new Date(u._lastPush).toLocaleDateString():'',
+    (u._matchedKws||[]).join('; '),
+    pipeline[u.login]||''
+  ]));
+  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download=`unveil-${Date.now()}.csv`;
+  a.click();
+}
+
+// ═══════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════
+function clearAll() {
+  allResults=[]; currentPage=1; currentSearchIntent=null;
+  document.getElementById('chatInput').value='';
+  requiredLangs=[]; keywords=[]; renderLangTags(); renderKwTags();
+  document.getElementById('locationInput').value='';
+  document.getElementById('companyInput').value='';
+  document.getElementById('ossInput').value='';
+  document.getElementById('repoMin').value='';
+  document.getElementById('repoMax').value='';
+  document.getElementById('minFollowers').value='';
+  document.getElementById('minStars').value='';
+  document.getElementById('excludeCompany').value='';
+  document.getElementById('excludeKw').value='';
+  document.getElementById('resultsSection').style.display='none';
+  document.getElementById('exportBar').classList.remove('visible');
+  document.getElementById('interpretedCard').style.display='none';
+  hideError(); showEmpty('Describe who you\'re looking for above, or use the example prompts');
+}
+
+function showEmpty(msg) {
+  const el=document.getElementById('emptyState');
+  el.style.display='block'; el.querySelector('p').textContent=msg;
+}
+function showLoading(v) {
+  document.getElementById('loadingState').className=`loading-state${v?' visible':''}`;
+  document.getElementById('emptyState').style.display=v?'none':'block';
+  const t=document.getElementById('progTrack');
+  const l=document.getElementById('progLbl');
+  if (v){t.style.display='block';l.style.display='block';document.getElementById('progBar').style.width='0%';}
+  else{t.style.display='none';l.style.display='none';}
+}
+function setProgress(done,total,msg) {
+  const pct=total?Math.round((done/total)*100):0;
+  document.getElementById('progBar').style.width=pct+'%';
+  document.getElementById('progLbl').textContent=msg;
+  const stages=['Interpreting your search…','Searching GitHub…','Loading profiles…','Scanning repositories…','Analysing matches…'];
+  document.getElementById('loadingTxt').textContent=pct<10?stages[0]:pct<30?stages[1]:pct<55?stages[2]:pct<80?stages[3]:stages[4];
+}
+function showError(msg){const e=document.getElementById('errorMsg');e.textContent=msg;e.classList.add('visible');}
+function hideError(){document.getElementById('errorMsg').classList.remove('visible');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+// Enter to search from textarea (Shift+Enter for newline)
+document.getElementById('chatInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();interpretAndSearch();}
+});
+</script>
+</body>
+</html>
